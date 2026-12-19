@@ -32,6 +32,16 @@ class TrabajoTest {
   }
 
   @Test
+  void redondeaElPrecioMonetarioA dosDecimales() {
+    Trabajo trabajo = new Trabajo();
+    trabajo.setTipo(TrabajoTipo.REPARACION_MECANICA);
+    trabajo.setCostePiezas(new BigDecimal("10.01"));
+
+    assertThat(trabajo.calcularPrecio()).isEqualByComparingTo("11.01");
+    assertThat(trabajo.calcularPrecio().scale()).isEqualTo(2);
+  }
+
+  @Test
   void calculaPrecioDeRevision() {
     Trabajo trabajo = new Trabajo();
     trabajo.setTipo(TrabajoTipo.REVISION);
