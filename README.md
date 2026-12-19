@@ -139,7 +139,7 @@ Los errores de validación y de negocio se devuelven como respuestas Problem Det
 - `LocalTime` para horarios y `LocalDate` para periodos laborales.
 - `PeriodoLaboral` como `record`, en lugar de dos arrays de fechas que podían desincronizarse.
 - `List` y copias defensivas en las API públicas, en lugar de exponer `ArrayList`.
-- `BigDecimal` se mantiene para horas e importes, donde la precisión decimal sí es necesaria.
+- `BigDecimal` se mantiene para horas decimales e importes, donde la precisión decimal sí es necesaria. Las horas se expresan como horas decimales (`1.50` = 1 h 30 min; `1.25` = 1 h 15 min), no como el formato `horas.minutos` (`1.30` no significa 1 h 30 min).
 
 El cambio del formato serializado del modelo clásico puede hacer incompatibles ficheros `.bin`
 antiguos. Si ocurre, la aplicación inicia un almacén vacío; conserva una copia externa si necesitas
