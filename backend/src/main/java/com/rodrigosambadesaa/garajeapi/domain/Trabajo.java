@@ -85,8 +85,9 @@ public class Trabajo {
     BigDecimal resultado = switch (tipo) {
       case REPARACION_MECANICA -> fijo.add(material.multiply(new BigDecimal("1.10")));
       case REPARACION_CHAPA_PINTURA -> fijo.add(material.multiply(new BigDecimal("1.30")));
-      case REVISION -> fijo.add(new BigDecimal("20"));
+      case REVISION -> fijo.add(new BigDecimal("20.00"));
     };
+    return resultado.setScale(2, RoundingMode.HALF_UP);
   }
 
   public int getPlazoDias() {
