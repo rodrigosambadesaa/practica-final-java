@@ -23,7 +23,7 @@ public class Revision extends Trabajo implements Plazo {
 
   @Override
   public BigDecimal precioACobrar() {
-    return super.precioACobrar().add(EXTRA);
+    return redondearMoneda(precioBaseSinRedondear().add(EXTRA));
   }
 
   public static BigDecimal getExtra() {
