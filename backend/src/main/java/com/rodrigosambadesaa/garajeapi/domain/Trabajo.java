@@ -1,6 +1,7 @@
 package com.rodrigosambadesaa.garajeapi.domain;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
@@ -78,14 +79,15 @@ public class Trabajo {
   }
 
   public BigDecimal calcularPrecio() {
-    BigDecimal fijo = getHoras().multiply(new BigDecimal("30"));
+    BigDecimal fijo = getHoras().multiply(new BigDecimal("30.00"));
     BigDecimal material = getCostePiezas().add(getCostePintura()).add(getCosteChapa());
 
-    return switch (tipo) {
-      case REPARACION_MECANICA -> fijo.add(material.multiply(new BigDecimal("1.1")));
-      case REPARACION_CHAPA_PINTURA -> fijo.add(material.multiply(new BigDecimal("1.3")));
-      case REVISION -> fijo.add(new BigDecimal("20"));
+    BigDecimal resultado = switch (tipo) {
+      case REPARACION_MECANICA -> fijo.add(material.multiply(new BigDecimal("1.10")));
+      case REPARACION_CHAPA_PINTURA -> fijo.add(material.multiply(new BigDecimal("1.30")));
+      case REVISION -> fijo.add(new BigDecimal("20.00"));
     };
+    return resultado.setScale(2, RoundingMode.HALF_UP);
   }
 
   public int getPlazoDias() {

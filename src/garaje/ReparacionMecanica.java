@@ -23,7 +23,7 @@ public class ReparacionMecanica extends Reparacion implements Plazo {
 
   @Override
   public BigDecimal precioACobrar() {
-    return super.precioACobrar().add(getPrecioPiezasUtilizadas().multiply(MARGEN_MATERIAL));
+    return redondearMoneda(precioBaseSinRedondear().add(getPrecioPiezasUtilizadas().multiply(MARGEN_MATERIAL)));
   }
 
   @Override

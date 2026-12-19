@@ -2,6 +2,7 @@ package garaje;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Objects;
 
 import excepcionesgaraje.ExcepcionTrabajoEliminado;
@@ -11,7 +12,7 @@ import excepcionesgaraje.ExcepcionValorNoValido;
 public abstract class Trabajo implements Serializable {
 
   private static final long serialVersionUID = 1L;
-  private static final BigDecimal PRECIO_HORA = new BigDecimal("30");
+  private static final BigDecimal PRECIO_HORA = new BigDecimal("30.00");
 
   private long id = -1;
   private String descripcion = "Sin descripcion";
@@ -116,8 +117,16 @@ public abstract class Trabajo implements Serializable {
     this.eliminado = eliminado;
   }
 
-  public BigDecimal precioACobrar() {
+  protected BigDecimal precioBaseSinRedondear() {
     return PRECIO_HORA.multiply(horasNecesariasRealizacion);
+  }
+
+  protected static BigDecimal redondearMoneda(BigDecimal importe) {
+    return importe.setScale(2, RoundingMode.HALF_UP);
+  }
+
+  public BigDecimal precioACobrar() {
+    return redondearMoneda(precioBaseSinRedondear());
   }
 
   public abstract int plazoMaximo();
