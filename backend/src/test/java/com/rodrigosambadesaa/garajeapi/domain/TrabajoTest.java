@@ -32,7 +32,7 @@ class TrabajoTest {
   }
 
   @Test
-  void redondeaElPrecioMonetarioA dosDecimales() {
+  void redondeaElPrecioMonetarioADosDecimales() {
     Trabajo trabajo = new Trabajo();
     trabajo.setTipo(TrabajoTipo.REPARACION_MECANICA);
     trabajo.setCostePiezas(new BigDecimal("10.01"));
