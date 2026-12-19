@@ -163,7 +163,7 @@ migrar datos históricos.
 
 Los incrementos de la API se validan tanto en los DTO como en el servicio: se aceptan
 cero y hasta dos decimales, se rechazan cantidades negativas y se comprueba que el
-acumulado no desborde las columnas `DECIMAL(12,2)`. Las modificaciones concurrentes
+acumulado no desborde las columnas `DECIMAL(12,2)`. Los precios finales se redondean explícitamente a dos decimales mediante `RoundingMode.HALF_UP`. Las modificaciones concurrentes
 bloquean la fila mientras se aplica cada incremento; el listado web se ordena sin
 distinguir mayúsculas/minúsculas.
 
